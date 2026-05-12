@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Processing Web App</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <header class="header">
+          <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#06b6d4" /><stop offset="100%" stop-color="#a855f7" /></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <div class="title">ImProc Studio</div>
+          </div>
+          <div class="subtitle">Pro-grade image filters</div>
+        </header>
+
+        <div class="scrollable-content">
+          <section class="panel">
+            <div class="panelTitle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Inputs
+            </div>
+            <div class="dropRow">
+              <div class="drop" id="drop1">
+                <div class="dropIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
+                <div class="dropTitle">Base Image</div>
+                <div class="dropHint">Click or drag here</div>
+                <input id="imageInput" class="fileInput" type="file" accept="image/*" />
+              </div>
+              <div class="drop" id="drop2">
+                <div class="dropIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg></div>
+                <div class="dropTitle">Blend Layer</div>
+                <div class="dropHint">For Add/Subtract/Diff</div>
+                <input id="image2Input" class="fileInput" type="file" accept="image/*" />
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panelTitle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              Filters
+            </div>
+            <div class="filtersBar">
+              <div class="searchWrapper">
+                <svg class="searchIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="filterSearch" class="search" type="text" placeholder="Search filters…" />
+              </div>
+              <div class="toggle" title="Apply instantly on parameter changes">
+                <input id="liveToggle" type="checkbox" checked />
+                <label for="liveToggle" class="toggle-label"></label>
+                <span class="toggle-text">Live</span>
+              </div>
+            </div>
+            <div id="filterGrid" class="filterGrid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panelTitle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              Controls
+            </div>
+            <div class="controls">
+              <div class="control">
+                <div class="controlTop">
+                  <label class="label" id="p1Label">Param 1</label>
+                  <div class="value" id="p1Value"></div>
+                </div>
+                <input id="p1Range" type="range" />
+                <input id="p1Input" type="text" value="0" />
+              </div>
+              <div class="control">
+                <div class="controlTop">
+                  <label class="label" id="p2Label">Param 2</label>
+                  <div class="value" id="p2Value"></div>
+                </div>
+                <input id="p2Range" type="range" />
+                <input id="p2Input" type="text" value="0" />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="row actions">
+            <button id="applyBtn" class="btn primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+              Apply
+            </button>
+            <button id="undoBtn" class="btn secondary" aria-disabled="true" title="Undo Last">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+            </button>
+            <a id="downloadLink" class="btn secondary" href="#" download="result.png" aria-disabled="true" title="Download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </a>
+          </div>
+          <div class="statusRow">
+            <div class="status" id="status">Loading filters…</div>
+            <div class="spinner" id="spinner" aria-hidden="true"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="viewer">
+        <div class="canvas-wrapper">
+          <div class="canvas-bg"></div>
+          <div class="compare">
+            <img id="inputPreview" class="img compareBase" alt="Input preview" />
+            <div class="compareTop" id="compareTop">
+              <img id="outputPreview" class="img compareOverlay" alt="Output preview" />
+            </div>
+            <input id="compareSlider" class="compareSlider" type="range" min="0" max="100" value="50" />
+            <div class="compareBadge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              Compare
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-panel">
+          <div class="history-header">Recent Results</div>
+          <div id="history" class="history"></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
